@@ -370,6 +370,13 @@ button{font-family:inherit}
   .how-circle{width:42px;height:42px}
   .how-circle svg{width:18px;height:18px}
 }
+/* Плашка согласия на cookies (нужна для пикселя Meta в ЕС) */
+.cookie-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:none;max-width:640px;margin:0 auto;background:#1C2B4B;color:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13px;line-height:1.5}
+.cookie-bar p{margin:0 0 10px}
+.cookie-btns{display:flex;gap:8px;justify-content:flex-end}
+.cookie-btns button{border:0;border-radius:6px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.cookie-yes{background:#C9A24B;color:#1C2B4B}
+.cookie-no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)!important}
 </style>
 </head>
 <body>
@@ -644,6 +651,15 @@ button{font-family:inherit}
   <div class="footer-copy">© Optimus Estate — ексклузивни имоти на българското Черноморие</div>
 </footer>
 
+<!-- Плашка согласия на cookies: пиксель Meta включается только после «Приемам» -->
+<div class="cookie-bar" id="cookieBar">
+  <p>Използваме бисквитки на Meta, за да измерваме ефективността на рекламите си. Приемате ли?</p>
+  <div class="cookie-btns">
+    <button class="cookie-no" onclick="setConsent('no')">Отказвам</button>
+    <button class="cookie-yes" onclick="setConsent('yes')">Приемам</button>
+  </div>
+</div>
+
 <script>
 /* ══════════════════════════════════════════════════════════════
    НАСТРОЙКИ — заполните, когда ссылки будут готовы.
@@ -669,6 +685,32 @@ var PRIVACY_URL  = '';  // ссылка на страницу политики �
       'С натискане на бутона се съгласявате с обработката на лични данни съгласно ' +
       '<a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">политиката за поверителност</a>.';
   }
+})();
+
+/* ══ Пиксель Meta (ID 2969365016771253) ══
+   Загружается только после согласия посетителя на cookies (требование ЕС).
+   PageView = открыл страницу, Lead = успешно отправил заявку. */
+var META_PIXEL_ID = '2969365016771253';
+function loadPixel(){
+  if (window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+function getConsent(){ try { return localStorage.getItem('optimus_consent') || ''; } catch(e){ return ''; } }
+function setConsent(v){
+  try { localStorage.setItem('optimus_consent', v); } catch(e){}
+  document.getElementById('cookieBar').style.display = 'none';
+  if (v === 'yes') loadPixel();
+}
+(function initConsent(){
+  var c = getConsent();
+  if (c === 'yes') loadPixel();
+  else if (c !== 'no') document.getElementById('cookieBar').style.display = 'block';
 })();
 
 /* Плитки комплексов: нажатие раскрывает и скрывает подробности */
@@ -754,6 +796,8 @@ async function submitForm(){
     }
 
     showSuccess();
+    /* Пиксель: заявка отправлена (только если посетитель согласился на cookies) */
+    try { if (window.fbq) fbq('track', 'Lead', {content_name: 'partner_form_bg'}); } catch(e){}
 
   } catch(err){
     console.error(err);
