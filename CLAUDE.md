@@ -63,3 +63,4 @@ name, company, email, phone, comment, language ('ru' или 'bg'), source.
 - Фильтр в Make (сценарий «Форма для заполнения», модуль Airtable): RU проходит всегда, BG — при имени и (email или телефон/ник мессенджера). Изменён 18.12.2026.
 - Пиксель Meta включается только на presentation-forma.bg (после согласия на cookies). Политика конфиденциальности: privacy-bg.html / privacy-ru.html / privacy-en.html.
 - Исходник генератора: page.py (`LIVE=1 python3 page.py`), хранится в проектных файлах Claude (partner-page-build).
+- 18.12.2026: палитра по первому макету (тёмно-синий #0B2140, бронза #8E6B42, бежевый), тёмные шапка и подвал. Откат палитры — ветка `backup-before-palette-2026-12-18`.
