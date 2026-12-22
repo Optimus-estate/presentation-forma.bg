@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Sofia+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="b/brag.css?v=1218lg"/>
-<link rel="stylesheet" href="b/forma.css?v=1218lg"/>
+<link rel="stylesheet" href="b/forma.css?v=1222wa"/>
 </head>
 <body>
 
@@ -124,12 +124,12 @@
   </div>
   <fieldset class="chs">
     <legend>Къде да Ви изпратим материалите?</legend>
-    <div class="chs-row"><label><input type="radio" name="ch" value="email" checked/><span>Имейл</span></label><label><input type="radio" name="ch" value="whatsapp"/><span>WhatsApp</span></label><label><input type="radio" name="ch" value="viber"/><span>Viber</span></label><label><input type="radio" name="ch" value="telegram"/><span>Telegram</span></label></div>
+    <div class="chs-row"><label><input type="radio" name="ch" value="whatsapp" checked/><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1FA855"/><path fill="#fff" d="M9 7.2c.3-.3.8-.2 1 .1l1.1 2c.1.3.1.6-.1.8l-.6.6c.7 1.4 1.7 2.4 3 3.1l.6-.7c.2-.2.5-.3.8-.1l1.9 1c.4.2.5.6.3 1-.5 1.1-1.5 1.7-2.7 1.5-3.7-.7-6.6-3.7-7-7-.1-.9.5-1.7 1.7-2.3z"/></svg>WhatsApp</span></label><label><input type="radio" name="ch" value="viber"/><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7360F2"/><path fill="#fff" d="M9 7.2c.3-.3.8-.2 1 .1l1.1 2c.1.3.1.6-.1.8l-.6.6c.7 1.4 1.7 2.4 3 3.1l.6-.7c.2-.2.5-.3.8-.1l1.9 1c.4.2.5.6.3 1-.5 1.1-1.5 1.7-2.7 1.5-3.7-.7-6.6-3.7-7-7-.1-.9.5-1.7 1.7-2.3z"/></svg>Viber</span></label><label><input type="radio" name="ch" value="telegram"/><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2496D2"/><path fill="#fff" d="M5.5 11.6l11.6-4.6c.6-.2 1 .2.8 1.1l-2 9.2c-.1.6-.5.8-1.1.5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3 5.5-5c.2-.2 0-.3-.4-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.2-1z"/></svg>Telegram</span></label><label><input type="radio" name="ch" value="email"/><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0B2140"/><path fill="none" stroke="#fff" stroke-width="1.5" d="M6 8h12v8H6zM6 8.5l6 4.5 6-4.5"/></svg>Имейл</span></label></div>
   </fieldset>
   <div class="fld">
-    <label for="f-contact" id="f-contact-label">Имейл</label>
-    <input id="f-contact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="ime@agencia.bg" aria-describedby="f-hint f-contact-err"/>
-    <p class="hint" id="f-hint">Ще изпратим презентациите и условията на този имейл.</p>
+    <label for="f-contact" id="f-contact-label">Номер в WhatsApp</label>
+    <input id="f-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+359 88 123 4567" aria-describedby="f-hint f-contact-err"/>
+    <p class="hint" id="f-hint">Ще Ви пишем в WhatsApp и ще изпратим файловете там. Номерът е с международен код.</p>
     <p class="err" id="f-contact-err" aria-live="polite"></p>
   </div>
   <button type="button" class="more" id="f-more" aria-expanded="false" aria-controls="f-extra">Добавете агенция или въпрос (по желание)</button>
@@ -170,6 +170,6 @@
 </div>
 
 <script>window.OE_CFG = {"lang": "bg", "otherLangUrl": "https://optimus-estate.github.io/presentation-forma.ru/", "privacyUrl": "privacy-bg.html", "projects": {"pomorie": "Pomorie Luxury Village", "tarsis": "Тарсис", "apollon": "Аполон", "belle-air": "Belle Air", "central-park": "Central Park", "resale": "Вторичен пазар"}, "t": {"send": "Изпратете заявката", "sending": "Изпращане…", "privacy": "Политика за поверителност", "channelNote": "Канал за връзка:", "errName": "Моля, напишете името си.", "errEmailEmpty": "Моля, въведете имейл.", "errContactEmpty": "Моля, въведете контакт.", "errEmail": "Проверете имейла: изглежда има грешка.", "errPhone": "Въведете номер с международен код, например +359 88 123 4567.", "errTg": "Въведете @потребителско име или номер.", "ch": {"email": {"name": "имейл", "label": "Имейл", "type": "email", "mode": "email", "ac": "email", "ph": "ime@agencia.bg", "hint": "Ще изпратим презентациите и условията на този имейл.", "where": "на имейл"}, "whatsapp": {"name": "WhatsApp", "label": "Номер в WhatsApp", "type": "tel", "mode": "tel", "ac": "tel", "ph": "+359 88 123 4567", "hint": "Ще Ви пишем в WhatsApp и ще изпратим файловете там. Номерът е с международен код.", "where": "в WhatsApp"}, "viber": {"name": "Viber", "label": "Номер във Viber", "type": "tel", "mode": "tel", "ac": "tel", "ph": "+359 88 123 4567", "hint": "Ще Ви пишем във Viber и ще изпратим файловете там. Номерът е с международен код.", "where": "във Viber"}, "telegram": {"name": "Telegram", "label": "Потребителско име или номер в Telegram", "type": "text", "mode": "text", "ac": "off", "ph": "@username или +359…", "hint": "Ще Ви пишем в Telegram и ще изпратим файловете там.", "where": "в Telegram"}}, "project": "Проект:", "pickPre": "Интересувам се от "}};</script>
-<script src="b/form.js?v=1218lg"></script>
+<script src="b/form.js?v=1222wa"></script>
 </body>
 </html>
